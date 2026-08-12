@@ -12,6 +12,13 @@ export default function Gallery() {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 not-prose mb-12">
+          <Link to="/gallery/schema" className="block p-6 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg hover:border-indigo-500 dark:hover:border-indigo-500 transition-colors">
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">JSON Schema</h3>
+            <p className="text-gray-600 dark:text-gray-400">
+              Live AutoQuery grids, API forms, recursive JSON Schema editors, JSON views, and generated types.
+            </p>
+          </Link>
+
           <Link to="/gallery/autoquerygrid" className="block p-6 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg hover:border-indigo-500 dark:hover:border-indigo-500 transition-colors">
             <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">AutoQueryGrid</h3>
             <p className="text-gray-600 dark:text-gray-400">
@@ -178,4 +185,3 @@ export default function Gallery() {
     </GalleryLayout>
   )
 }
-

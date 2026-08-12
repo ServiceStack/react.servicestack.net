@@ -28,6 +28,7 @@ import CustomAutoFormsPage from './gallery/pages/CustomAutoForms'
 import MarkdownEditorPage from './gallery/pages/MarkdownEditor'
 import CustomInputsPage from './gallery/pages/CustomInputs'
 import SetupPage from './gallery/pages/Setup'
+import SchemaComponentsPage from './gallery/pages/SchemaComponents'
 import './index.css'
 
 // Initialize dark mode from localStorage
@@ -85,7 +86,8 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
           <Route path="/gallery/custom-autoforms" element={<CustomAutoFormsPage />} />
           <Route path="/gallery/markdown" element={<MarkdownEditorPage />} />
           <Route path="/gallery/custom-inputs" element={<CustomInputsPage />} />
-        <Route path="/gallery/setup" element={<SetupPage />} />
+          <Route path="/gallery/setup" element={<SetupPage />} />
+          <Route path="/gallery/schema" element={<SchemaComponentsPage />} />
         </Routes>
       </BrowserRouter>
     </GalleryProvider>
