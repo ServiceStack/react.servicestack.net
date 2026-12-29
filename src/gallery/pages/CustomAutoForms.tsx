@@ -158,12 +158,12 @@ function CategoryOptions({ modelValue, onChange }) {
         <CodeBlock code={`<AutoEditForm
   type="UpdateCategory"
   onSave={handleSave}
-  formFooter={(props) => (
+  footer={({ formInstance, model }) => (
     <div className="mt-4 px-4">
       <h3 className="text-lg font-semibold">Options</h3>
       <CategoryOptions
-        modelValue={props.model}
-        onChange={props.updateModel}
+        modelValue={model}
+        onChange={formInstance?.setModel}
       />
     </div>
   )}

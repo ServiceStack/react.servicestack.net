@@ -61,7 +61,7 @@ function MyComponent() {
   disabled?: boolean
 
   className?: string
-  labelClassName?: string
+  labelClass?: string
 
   // Hide specific toolbar buttons
   hide?: MarkdownInputOptions | MarkdownInputOptions[]

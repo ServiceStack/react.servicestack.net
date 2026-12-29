@@ -99,7 +99,7 @@ const tracks = [
     id: ({ id }) => <span className="text-gray-900">{id}</span>,
     name: ({ name }) => name,
     cost: ({ cost }) => <span dangerouslySetInnerHTML={{ __html: currency(cost) }} />,
-    createdBy: ({ createdBy }) => <span dangerouslySetInnerHTML={{ __html: createdBy }} />
+    createdBy: ({ createdBy }) => <span>{createdBy}</span>
   }}
   headerSlots={{
     'roomNumber-header': () => <><span className="hidden lg:inline">Room </span>No</>,
@@ -119,7 +119,7 @@ const tracks = [
             id: ({ id }: any) => <span className="text-gray-900">{id}</span>,
             name: ({ name }: any) => name,
             cost: ({ cost }: any) => <span dangerouslySetInnerHTML={{ __html: currency(cost) }} />,
-            createdBy: ({ createdBy }: any) => <span dangerouslySetInnerHTML={{ __html: createdBy }} />,
+            createdBy: ({ createdBy }: any) => <span>{createdBy}</span>,
             'roomNumber-header': () => <><span className="hidden lg:inline">Room </span>No</>,
             'bookingStartDate-header': () => <>Start<span className="hidden lg:inline"> Date</span></>,
             'bookingEndDate-header': () => <>End<span className="hidden lg:inline"> Date</span></>,

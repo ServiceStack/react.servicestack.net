@@ -50,8 +50,8 @@ function AutoFormContent() {
         <p>Alternatively they can be specified in the components properties:</p>
         <CodeBlock code={`interface AutoFormProps {
   type: string | InstanceType<any> | Function
-  modelValue?: ApiRequest | any
-  heading?: string
+  value?: ApiRequest | any
+  heading?: ReactNode
   subHeading?: string
   showLoading?: boolean
   jsconfig?: string         //= eccn,edv
@@ -133,29 +133,27 @@ function AutoFormContent() {
       </CodeExample>
 
       <CodeExample
-        title="Edit Form with Custom Slots"
-        description="The same form rendered with custom heading and sub-heading slots using rich markup:"
+        title="Edit Form with Custom Headings"
+        description="The same form rendered with custom heading and subheading props using rich markup:"
         code={`<AutoEditForm 
   value={booking} 
   formStyle="card" 
   type="UpdateBooking" 
   deleteType="DeleteBooking"
->
-  <div slot="heading">
+  heading={
     <h3 className="text-xl font-semibold text-green-600">
       Change an existing Room Booking
     </h3>
-  </div>
-  <div slot="sub-heading">
+  }
+  subheading={
     <p>
       Here are some{' '}
       <TextLink href="https://youtu.be/rSFiikDjGos">
         good tips on making room reservations
-        <Icon className="inline-block" type="ExternalLink" />
       </TextLink>
     </p>
-  </div>
-</AutoEditForm>`}
+  }
+/>`}
       >
         <AutoEditForm
           panelClass="mx-auto max-w-3xl mb-4"
@@ -163,24 +161,16 @@ function AutoFormContent() {
           formStyle="card"
           type="UpdateBooking"
           deleteType="DeleteBooking"
-        >
-          <div slot="heading">
-            <h3 className="text-xl font-semibold text-green-600">
-              Change an existing Room Booking
-            </h3>
-          </div>
-          <div slot="sub-heading">
+          heading="Change an existing Room Booking"
+          subheading={
             <p>
               Here are some{' '}
               <TextLink href="https://youtu.be/rSFiikDjGos">
                 good tips on making room reservations
-                <svg className="inline-block w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6m4-3h6v6m-11 5L21 3"/>
-                </svg>
               </TextLink>
             </p>
-          </div>
-        </AutoEditForm>
+          }
+        />
       </CodeExample>
 
       <div className="prose dark:prose-invert max-w-none mt-12">

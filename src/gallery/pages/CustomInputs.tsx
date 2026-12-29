@@ -511,18 +511,6 @@ registerComponents({
 // Now they can be used in DTOs with [Input(Type="...")]
 // and will be automatically rendered by DynamicInput`} language="typescript" />
 
-        <p className="mt-4">
-          Alternatively, you can pass components directly to AutoForm:
-        </p>
-        <CodeBlock code={`// Pass components directly to AutoForm
-<AutoForm
-  type="MyRequest"
-  components={{
-    PhoneInput,
-    ColorPickerInput,
-  }}
-/>`} language="tsx" />
-
         <h2>Using Custom Inputs in DTOs</h2>
         <p>
           Once registered, custom components can be declaratively used with the <code>[Input(Type)]</code> attribute:

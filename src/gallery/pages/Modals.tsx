@@ -39,10 +39,8 @@ export default function ModalsPage() {
     title="The Title" 
     onDone={() => setShowSlide(false)} 
     contentClass="relative flex-1"
+    subtitle={<>a <b>subtitle</b></>}
   >
-    <div slot="subtitle">
-      a <b>subtitle</b>
-    </div>
     <Alert type="error">Authentication Required</Alert>
     <div className="md:p-4">
       <SecondaryButton>Sign In</SecondaryButton>
@@ -56,6 +54,7 @@ export default function ModalsPage() {
             title="The Title" 
             onDone={() => setShowSlide(false)} 
             contentClass="relative flex-1"
+            subtitle="a subtitle"
           >
             <Alert type="error">Authentication Required</Alert>
             <div className="md:p-4">

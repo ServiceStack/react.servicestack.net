@@ -279,6 +279,41 @@ function SchemaComponentsContent() {
           </CodeExample>
         </div>
 
+        <div className="prose dark:prose-invert max-w-none mb-12">
+          <h3>Loading schemas</h3>
+          <p>
+            Use <code>type</code> to load the schema of a Data Model, which only includes the APIs that the signed in user can access:
+          </p>
+          <CodeBlock code={`<AutoQuerySchema type="Booking" />`} language="tsx" />
+          <p>
+            When a Data Model has several APIs of the same kind, name the ones to use with <code>apis</code> and give each grid its own <code>id</code> to save its preferences:
+          </p>
+          <CodeBlock code={`<AutoQuerySchema id="MyBookings" apis={['QueryMyBookings','CreateBooking','UpdateBooking']} />`} language="tsx" />
+          <p>
+            Filters, paging and the open form are kept in the page's URL, so only use one grid per page.
+          </p>
+
+          <h3>Customizing columns</h3>
+          <p>
+            Choose which columns to show and from which screen size, rename them, or render them with your own components:
+          </p>
+          <CodeBlock code={`<AutoQuerySchema type="Booking"
+  selectedColumns="id,name,roomType,cost"
+  visibleFrom={{ roomType: 'sm', cost: 'md' }}
+  headerTitles={{ roomType: 'Room' }}
+  columnSlots={{ name: row => <b>{row.name}</b> }}
+/>`} language="tsx" />
+
+          <h3>Responding to changes</h3>
+          <p>
+            Use <code>onSave</code> and <code>onDelete</code> to run your own code after a row is saved or deleted, e.g. to show a message:
+          </p>
+          <CodeBlock code={`<AutoQuerySchema type="Booking"
+  onSave={(response, { operation, data }) => setMessage(\`\${operation === 'create' ? 'Added' : 'Updated'} \${data.Name}\`)}
+  onDelete={row => setMessage(\`Deleted \${row.name}\`)}
+/>`} language="tsx" />
+        </div>
+
         <div id="apiformschema" className="scroll-mt-20">
           <CodeExample
             title="Live API Form and JsonView"
