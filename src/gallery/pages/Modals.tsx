@@ -69,6 +69,18 @@ export default function ModalsPage() {
           As seen in this example we can use <strong>contentClass</strong> to customize the inner body contents,
           with all other inner contents displayed in the SlideOver's body.
         </p>
+
+        <h3>Keyboard</h3>
+        <p>
+          <code>ModalDialog</code>, <code>SlideOver</code> and the dialogs of other components move focus into the dialog, keep <code>Tab</code> inside of it,
+          close the top dialog with <code>Escape</code> and return focus to where it was.
+        </p>
+
+        <h3>Confirm closing</h3>
+        <p>
+          Use <code>canClose</code> to keep a dialog open, e.g. to confirm discarding changes when it's closed with <code>Escape</code>, its close button or by clicking outside of it:
+        </p>
+        <CodeBlock code={`<ModalDialog canClose={() => !hasChanges} onDone={() => setShow(false)}>`} language="tsx" />
       </div>
 
       <CodeExample

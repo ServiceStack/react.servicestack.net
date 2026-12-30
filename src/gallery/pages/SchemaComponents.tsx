@@ -293,6 +293,22 @@ function SchemaComponentsContent() {
             Filters, paging and the open form are kept in the page's URL, so only use one grid per page.
           </p>
 
+          <h3>Toolbar buttons</h3>
+          <p>
+            The <b>Excel</b> button downloads all matching rows and <b>Copy URL</b> copies the URL of the API request. Hide them with <code>hide</code>:
+          </p>
+          <CodeBlock code={`<AutoQuerySchema type="Booking" hide="downloadCsv,copyApiUrl" />`} language="tsx" />
+          <p>
+            Add your own with <code>toolbarButtons</code>:
+          </p>
+          <CodeBlock code={`<AutoQuerySchema type="Booking"
+  toolbarButtons={({ toolbarButtonClass }) => <button type="button" onClick={archive} className={toolbarButtonClass}>Archive</button>} />`} language="tsx" />
+
+          <h3>Discarding changes</h3>
+          <p>
+            Closing a form that's been edited with <code>Escape</code>, its close button or by clicking outside of it asks the user to confirm. <b>Cancel</b> closes it straight away.
+          </p>
+
           <h3>Customizing columns</h3>
           <p>
             Choose which columns to show and from which screen size, rename them, or render them with your own components:

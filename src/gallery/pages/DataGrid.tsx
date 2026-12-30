@@ -129,6 +129,16 @@ const tracks = [
       </CodeExample>
 
       <div className="prose dark:prose-invert max-w-none">
+        <h2>Keyboard</h2>
+        <p>
+          Users can <code>Tab</code> to the headings when <code>onHeaderSelected</code> is used and select them with <code>Enter</code> or <code>Space</code>,
+          and to the rows when <code>onRowSelected</code> is used and select them with <code>Enter</code>.
+        </p>
+        <p>
+          Use <code>sortOf</code> to tell screen readers how a column is sorted, by returning <code>ASC</code> or <code>DESC</code>:
+        </p>
+        <CodeBlock code={`<DataGrid items={rows} sortOf={column => column === sortBy ? 'ASC' : null} />`} language="tsx" />
+
         <h2>Using Formatters</h2>
         <p>
           Your App and custom templates can also utilize @servicestack/react's built-in formatting functions from:

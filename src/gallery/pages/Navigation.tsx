@@ -70,6 +70,9 @@ export default function NavigationPage() {
   bodyClass?: string               // - Classes for Tab Body
   url?: boolean                    //= true - Whether to maintain active tab in history.pushState()
 }`} language="typescript" />
+        <p>
+          Use a different <code>id</code> and <code>param</code> for each <code>Tabs</code> in a page. <code>ArrowLeft</code> and <code>ArrowRight</code> change tabs from the keyboard.
+        </p>
       </div>
 
       <CodeExample
